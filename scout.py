@@ -3,7 +3,13 @@ game = {
     "black": {"username": "Sam99", "result": "resigned"},
 }
 
-def find_color(game, username):
-    pass
+def find_colour(game, username):
+   if  game["white"]["username"].lower() == username.lower():
+      return "white"
+   if  game["black"]["username"].lower() == username.lower():
+         return "black"
 
-print(find_color(game, "sam99"))
+   return ""
+   
+
+print(find_colour(game, "sam99"))
