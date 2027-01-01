@@ -1,4 +1,4 @@
-# scout
+# scout (WIP)
 
 A command line tool that helps you scout your opponent on Chess.com before you play them.
 
