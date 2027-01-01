@@ -1,4 +1,4 @@
-import json
+import json, requests, sys
 
 
 game = {
@@ -35,11 +35,14 @@ def get_result(game, username):
 
    
 
-with open("games.json", encoding="utf-8") as f:
-    data = json.load(f)
+username = sys.argv[1]
+url = f"https://api.chess.com/pub/player/{username}/games/2026/12"
+print(url)
+
+response = requests.get(url, headers={"User-Agent": "scout"})
+data = response.json()
 
 games = data["games"]
-print(len(games))
 
 
 wins = 0
@@ -47,7 +50,7 @@ losses = 0
 draws = 0
 
 for g in games:
-    result = get_result(g, "youngneezybreezy")
+    result = get_result(g, username)
     if result == "win":
         wins = wins + 1
     elif result == "loss":
@@ -58,4 +61,13 @@ for g in games:
 
    
 
-print(wins, losses, draws)
+total = len(games)
+
+print(f"{username} played {total} games last month")
+print(f"Wins: {wins}")
+print(f"Losses: {losses}")
+print(f"Draws: {draws}")
+
+if total > 0:
+    win_rate = wins / total * 100
+    print(f"Win rate: {win_rate:.0f}%")
