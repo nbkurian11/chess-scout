@@ -10,6 +10,27 @@ def find_colour(game, username):
          return "black"
 
    return ""
+
+
+
+def get_result(game, username):
+    colour = find_colour(game, username)
+
+    if colour == "":
+        return "not found";
+
+    result = game[colour]["result"]
+
+
+    if result == "win":
+        return "win"
+
+    if result == "resigned" or result == "checkmated" or result == "timeout":
+        return "loss"
+    else:
+        return "draw"
+
    
 
-print(find_colour(game, "sam99"))
+
+print(get_result(game, "bob"))
