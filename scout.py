@@ -40,7 +40,13 @@ def get_result(game, username):
 
    
 
+if len(sys.argv) <= 1:
+    print("Please enter a Chess.com username.")
+    print("Usage: python scout.py <chess.com username>")
+    sys.exit()
+
 username = sys.argv[1]
+
 
 today = date.today()
 
