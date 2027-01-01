@@ -1,5 +1,7 @@
 import json, requests, sys
 
+from datetime import date
+
 
 game = {
     "white": {"username": "Mike", "result": "win"},
@@ -36,10 +38,31 @@ def get_result(game, username):
    
 
 username = sys.argv[1]
-url = f"https://api.chess.com/pub/player/{username}/games/2026/12"
+
+today = date.today()
+
+year = today.year
+month = today.month - 1
+
+if month == 0:
+    month = 12
+    year = year - 1
+
+
+url = f"https://api.chess.com/pub/player/{username}/games/{year}/{month:02d}"
 print(url)
 
-response = requests.get(url, headers={"User-Agent": "scout"})
+try:
+    response = requests.get(url, headers={"User-Agent": "scout"})
+except requests.exceptions.RequestException:
+    print(f"Couldn't get games for {username}. Check the spelling and your internet.")
+    sys.exit()
+
+if response.status_code != 200:
+    print(f"Chess.com didn't return games for {username} (code {response.status_code}).")
+    sys.exit()
+
+
 data = response.json()
 
 games = data["games"]
