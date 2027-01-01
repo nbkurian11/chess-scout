@@ -3,34 +3,37 @@ import json, requests, sys
 from datetime import date
 
 
-game = {
-    "white": {"username": "Mike", "result": "win"},
-    "black": {"username": "Sam99", "result": "resigned"},
-}
-
+#The functions purpose is to find out what colour a user is in the game of chess
+#the username is inputted by the user on the terminal
 def find_colour(game, username):
    if  game["white"]["username"].lower() == username.lower():
       return "white"
    if  game["black"]["username"].lower() == username.lower():
          return "black"
 
-   return ""
+   return ""  #player is not in the game
 
 
-
+#the purpoose of this function is to find out who the result (win or loss or draw) of a match
+#if the colour was not found that means player was not in the game, and based on the result found the function returns the outcome
 def get_result(game, username):
     colour = find_colour(game, username)
 
     if colour == "":
-        return "not found";
+        return "not found"
 
     result = game[colour]["result"]
 
 
+    if colour == "white":
+        opponent = "black"
+    else:
+        opponent = "white"
+
     if result == "win":
         return "win"
 
-    if result == "resigned" or result == "checkmated" or result == "timeout" or result == "abandoned":
+    if game[opponent]["result"] == "win":
         return "loss"
     else:
         return "draw"
