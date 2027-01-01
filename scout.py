@@ -14,7 +14,7 @@ def find_colour(game, username):
    return ""  #player is not in the game
 
 
-#the purpoose of this function is to find out who the result (win or loss or draw) of a match
+#the purpose of this function is to find out who the result (win or loss or draw) of a match
 #if the colour was not found that means player was not in the game, and based on the result found the function returns the outcome
 def get_result(game, username):
     colour = find_colour(game, username)
@@ -47,20 +47,26 @@ today = date.today()
 year = today.year
 month = today.month - 1
 
+#we are checking last months stats, month can equal 0 if its january, During January we check December's results
+#so we make month equal to 12
 if month == 0:
     month = 12
     year = year - 1
 
-
+#url holds the value of the exact page you need from chess.com
 url = f"https://api.chess.com/pub/player/{username}/games/{year}/{month:02d}"
 print(url)
+
+
+# the request itself can fail (no internet, too many redirects), so stop instead of crashing
 
 try:
     response = requests.get(url, headers={"User-Agent": "scout"})
 except requests.exceptions.RequestException:
     print(f"Couldn't get games for {username}. Check the spelling and your internet.")
     sys.exit()
-
+# chess.com answered, but anything except 200 means we didn't get games,
+# so print the error code and stop
 if response.status_code != 200:
     print(f"Chess.com didn't return games for {username} (code {response.status_code}).")
     sys.exit()
